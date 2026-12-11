@@ -19,7 +19,7 @@ final class Make_Paths_Relative {
 	 *
 	 * @var string
 	 */
-	public $version = '2.1.0';
+	public $version = '2.1.1';
 
 	/**
 	 * Class constructor.
@@ -37,29 +37,16 @@ final class Make_Paths_Relative {
 	 * @since 1.0.0
 	 */
 	private function define_constants() {
-		$this->define(
-			'MAKE_PATHS_RELATIVE_BASENAME',
-			plugin_basename( MAKE_PATHS_RELATIVE_FILE )
-		);
-		$this->define(
-			'MAKE_PATHS_RELATIVE_PATH',
-			plugin_dir_path( MAKE_PATHS_RELATIVE_FILE )
-		);
-		$this->define( 'MAKE_PATHS_RELATIVE_VERSION', $this->version );
-	}
+		if ( ! defined( 'MAKE_PATHS_RELATIVE_BASENAME' ) ) {
+			define( 'MAKE_PATHS_RELATIVE_BASENAME', plugin_basename( MAKE_PATHS_RELATIVE_FILE ) );
+		}
 
-	/**
-	 * Define constant if not set already.
-	 *
-	 * @since 2.0.0
-	 * @access private
-	 *
-	 * @param string      $name  Constant name.
-	 * @param string|bool $value Constant value.
-	 */
-	private function define( $name, $value ) {
-		if ( ! defined( $name ) ) {
-			define( $name, $value );
+		if ( ! defined( 'MAKE_PATHS_RELATIVE_PATH' ) ) {
+			define( 'MAKE_PATHS_RELATIVE_PATH', plugin_dir_path( MAKE_PATHS_RELATIVE_FILE ) );
+		}
+
+		if ( ! defined( 'MAKE_PATHS_RELATIVE_VERSION' ) ) {
+			define( 'MAKE_PATHS_RELATIVE_VERSION', $this->version );
 		}
 	}
 
@@ -88,13 +75,6 @@ final class Make_Paths_Relative {
 			MAKE_PATHS_RELATIVE_FILE,
 			array( 'Make_Paths_Relative', 'plugin_activate' )
 		);
-
-		register_uninstall_hook(
-			MAKE_PATHS_RELATIVE_FILE,
-			array( 'Make_Paths_Relative', 'plugin_uninstall' )
-		);
-
-		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 	}
 
 	/**
@@ -118,20 +98,6 @@ final class Make_Paths_Relative {
 
 			update_option( 'make_paths_relative_settings', $default_activate );
 		}
-	}
-
-	/**
-	 * Add textdomain hook for translation
-	 *
-	 * @access public
-	 * @since 0.5
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain(
-			'make-paths-relative',
-			false,
-			basename( dirname( MAKE_PATHS_RELATIVE_FILE ) ) . '/languages/'
-		);
 	}
 }
 
